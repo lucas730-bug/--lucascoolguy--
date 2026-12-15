@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>-=lucsacooguy=- // home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050505;
+    --panel: #0b0b0b;
+    --border: #333;
+    --white: #eee;
+    --muted: #777;
+}
+
+* {
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 12px;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        #ffffff05 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    opacity: .10;
+    pointer-events: none;
+    z-index: 9;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* CUSTOM CURSOR */
+
+body, a, button, .tag {
+    cursor: url("https://cur.cursors-4u.net/others/oth-8/oth702.cur"), auto;
+}
+
+/* CARD */
+
+.card {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    background: rgba(9,9,9,.97);
+    border: 1px solid #484848;
+    padding: 25px;
+    z-index: 2;
+    box-shadow: 0 0 70px #ffffff09;
+    animation: boot .9s ease both;
+}
+
+@keyframes boot {
+    0% {opacity:0; transform:translateY(20px) scale(.98);}
+    100% {opacity:1; transform:translateY(0) scale(1);}
+}
+
+.card::before,
+.card::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-color: white;
+    border-style: solid;
+}
+
+.card::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+}
+
+.card::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1px 1px 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777;
+    font-family: 'Space Mono';
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.topbar strong {
+    color: white;
+}
+
+.top-right {
+    text-align: right;
+}
+
+/* LOGO */
+
+.logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 27px 0 19px;
+}
+
+.logo {
+    width: 76px;
+    height: 76px;
+    border: 1px solid #ddd;
+    display: grid;
+    place-items: center;
+    font-family: 'VT323';
+    font-size: 53px;
+    color: white;
+    box-shadow: 5px 5px 0 #555;
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+}
+
+.logo::after {
+    content: "✦";
+    position: absolute;
+    right: -13px;
+    top: -13px;
+    font-size: 18px;
+    animation: spin 8s linear infinite;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0) rotate(-3deg);}
+    50% {transform:translateY(-5px) rotate(2deg);}
+}
+
+@keyframes spin {
+    to {transform:rotate(360deg);}
+}
+
+/* PROFILE */
+
+h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-align: center;
+    margin: 0;
+}
+
+.username {
+    text-align: center;
+    color: #777;
+    font-family: 'Space Mono';
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+    font-family: 'Space Mono';
+    font-size: 9px;
+    color: #aaa;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ddd;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    50% {opacity:.25; box-shadow:0 0 12px white;}
+}
+
+/* MARQUEE */
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+    margin: 22px 0;
+    padding: 9px 0;
+    font-family: 'VT323';
+    font-size: 17px;
+    color: #888;
+}
+
+.marquee-inner {
+    display: inline-block;
+    animation: marquee 23s linear infinite;
+}
+
+@keyframes marquee {
+    from {transform:translateX(0);}
+    to {transform:translateX(-50%);}
+}
+
+/* SECTIONS */
+
+.section {
+    margin-bottom: 21px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Space Mono';
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+    margin-bottom: 13px;
+}
+
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #303030;
+}
+
+.number {
+    color: white;
+}
+
+.bio {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.95;
+    font-weight: 300;
+}
+
+.bio b {
+    color: #eee;
+    font-weight: 600;
+}
+
+/* TERMINAL */
+
+.terminal {
+    border: 1px solid #292929;
+    background: #070707;
+    padding: 13px;
+    font-family: 'Space Mono';
+    font-size: 10px;
+    line-height: 1.9;
+    color: #999;
+}
+
+.terminal-top {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.terminal-dot {
+    width: 7px;
+    height: 7px;
+    background: #555;
+    border-radius: 50%;
+}
+
+.terminal .white {
+    color: white;
+}
+
+.cursor-blink {
+    display: inline-block;
+    width: 7px;
+    height: 12px;
+    background: white;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+}
+
+/* LANGUAGES */
+
+.languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tag {
+    background: #111;
+    border: 1px solid #383838;
+    padding: 7px 10px;
+    color: #bbb;
+    font-family: 'Space Mono';
+    font-size: 9px;
+    transition: .2s;
+    user-select: none;
+}
+
+.tag:hover {
+    color: black;
+    background: white;
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+/* INTERESTS */
+
+.interests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.interest {
+    background: #101010;
+    border: 1px solid #292929;
+    padding: 11px;
+    font-size: 10px;
+    color: #aaa;
+    transition: .2s;
+}
+
+.interest:hover {
+    border-color: #888;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* LINKS */
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    padding: 12px 13px;
+    color: white;
+    border: 1px solid #393939;
+    background: #101010;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.link:hover {
+    background: white;
+    color: black;
+    padding-left: 18px;
+}
+
+.link small {
+    font-family: 'Space Mono';
+    font-size: 11px;
+}
+
+/* RANDOM MESSAGE */
+
+.random-box {
+    border-left: 2px solid #aaa;
+    padding: 9px 12px;
+    background: #111;
+    font-size: 10px;
+    color: #999;
+    line-height: 1.7;
+    margin-top: 19px;
+    min-height: 40px;
+}
+
+.random-box span {
+    color: white;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 23px;
+    color: #555;
+    font-family: 'Space Mono';
+    font-size: 9px;
+    line-height: 2;
+}
+
+.clock {
+    color: #aaa;
+}
+
+@media(max-width:480px) {
+    .card {padding:19px;}
+    h1 {font-size:22px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="card">
+
+    <div class="topbar">
+        <span><strong>LCG_</strong> / PERSONAL SITE</span>
+        <span class="top-right">EST. 2026<br>INTERNET USER</span>
+    </div>
+
+    <div class="logo-wrap">
+        <div class="logo">L.</div>
+    </div>
+
+    <h1>-=lucsacooguy=-</h1>
+    <div class="username">lucas730 // welcome to my page</div>
+
+    <div class="status">
+        <div class="status-dot"></div>
+        JUST HANGING AROUND
+        <span>✦</span>
+        <span id="clock" class="clock">00:00:00</span>
+    </div>
+
+    <div class="marquee">
+        <div class="marquee-inner">
+            ✦ WELCOME TO MY WEBSITE ✦ CODING IS FUN ✦
+            LEARNING EVERY DAY ✦ DISCORD BOT ENJOYER ✦
+            WELCOME TO MY WEBSITE ✦ CODING IS FUN ✦
+            LEARNING EVERY DAY ✦ DISCORD BOT ENJOYER ✦
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+
+    <div class="section">
+        <div class="section-heading">
+            <span class="number">01.</span> ABOUT ME
+        </div>
+
+        <div class="bio">
+            Hey! I'm <b>Lucas</b>, also known as
+            <b>-=lucsacooguy=-</b> around the internet.
+
+            <br><br>
+
+            I'm a beginner programmer who enjoys messing
+            around with code, learning new things and
+            experimenting with different technologies.
+            I'm still pretty new to programming and
+            currently have basic knowledge, but I'm
+            always trying to get better.
+
+            <br><br>
+
+            I work with and learn languages like
+            <b>C++</b>, <b>Python</b>, <b>Java</b>,
+            <b>C</b>, <b>C#</b> and <b>JavaScript</b>.
+
+            <br><br>
+
+            One thing I especially enjoy is making
+            <b>Discord bots</b>. I like experimenting
+            with commands, features and different ideas
+            to see what I can create.
+
+            <br><br>
+
+            I'm not some professional developer.
+            I'm just a person who likes coding, breaking
+            things, fixing bugs and learning along the way.
+
+            <br><br>
+
+            My goal is to keep improving, make more
+            projects and eventually become really good
+            at programming. For now, I'm just enjoying
+            the process and seeing what I can build.
+        </div>
+    </div>
+
+    <!-- TERMINAL -->
+
+    <div class="section">
+        <div class="section-heading">
+            <span class="number">02.</span> CURRENTLY
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-top">
+                <div class="terminal-dot"></div>
+                <div class="terminal-dot"></div>
+                <div class="terminal-dot"></div>
+            </div>
+            <div><span class="white">lucas@computer</span>:~$ whoami</div>
+            <div>beginner_programmer.exe</div>
+            <div><span class="white">lucas@computer</span>:~$ passion</div>
+            <div>coding + discord bots + learning</div>
+            <div><span class="white">lucas@computer</span>:~$ status</div>
+            <div id="typing">loading...</div>
+            <div><span class="white">lucas@computer</span>:~$ <span class="cursor-blink"></span></div>
+        </div>
+    </div>
+
+    <!-- LANGUAGES -->
+
+    <div class="section">
+        <div class="section-heading">
+            <span class="number">03.</span> LANGUAGES
+        </div>
+
+        <div class="languages">
+            <div class="tag">C++</div>
+            <div class="tag">PYTHON</div>
+            <div class="tag">JAVA</div>
+            <div class="tag">C</div>
+            <div class="tag">C#</div>
+            <div class="tag">JAVASCRIPT</div>
+        </div>
+    </div>
+
+    <!-- INTERESTS -->
+
+    <div class="section">
+        <div class="section-heading">
+            <span class="number">04.</span> THINGS I LIKE
+        </div>
+
+        <div class="interests">
+            <div class="interest">⌘ &nbsp; Coding</div>
+            <div class="interest">◇ &nbsp; Discord bots</div>
+            <div class="interest">✦ &nbsp; Technology</div>
+            <div class="interest">⚡ &nbsp; New projects</div>
+            <div class="interest">☾ &nbsp; Gaming</div>
+            <div class="interest">∞ &nbsp; Learning</div>
+        </div>
+    </div>
+
+    <!-- SOCIALS -->
+
+    <div class="section">
+        <div class="section-heading">
+            <span class="number">05.</span> FIND ME
+        </div>
+
+        <div class="links">
+
+            <a class="link"
+               href="https://discord.com/users/lucas730"
+               target="_blank" rel="noopener">
+                <span>◈ &nbsp; DISCORD — lucas730</span>
+                <small>↗</small>
+            </a>
+
+            <a class="link"
+               href="https://github.com/lucas730-bug"
+               target="_blank" rel="noopener">
+                <span>⌘ &nbsp; GITHUB</span>
+                <small>↗</small>
+            </a>
+
+            <a class="link"
+               href="https://discord.gg/f4rSDaSXFs"
+               target="_blank" rel="noopener">
+                <span>✧ &nbsp; MY DISCORD SERVER</span>
+                <small>↗</small>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- RANDOM MESSAGE -->
+
+    <div class="random-box">
+        <span>✦ RANDOM THOUGHT:</span>
+        <div id="randomMessage">Loading something interesting...</div>
+    </div>
+
+    <div class="footer">
+        MADE WITH CURIOSITY & A LITTLE BIT OF CODE
+        <br>
+        <span id="year"></span> // -=lucsacooguy=-
+        <br>
+        <span style="color:#888">THANKS FOR VISITING.</span>
+    </div>
+
+</div>
+
+<script>
+
+// LIVE CLOCK
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+// YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// RANDOM THOUGHTS
+const messages = [
+    "One more project can't hurt...",
+    "Why is there always another bug?",
+    "Maybe I should make another Discord bot.",
+    "Learning something new every day.",
+    "It works on my machine.",
+    "Coding is just googling with extra steps.",
+    "Still figuring things out!",
+    "Somewhere, there's a missing semicolon.",
+    "Small projects become big projects.",
+    "Just one more line of code."
+];
+
+function randomMessage() {
+    const el = document.getElementById("randomMessage");
+    el.style.opacity = 0;
+
+    setTimeout(() => {
+        el.textContent =
+            messages[Math.floor(Math.random() * messages.length)];
+        el.style.opacity = 1;
+    }, 250);
+}
+
+document.getElementById("randomMessage").style.transition =
+    "opacity .3s";
+
+randomMessage();
+setInterval(randomMessage, 7000);
+
+// TERMINAL TYPING
+const terminalMessages = [
+    "currently learning new things...",
+    "experimenting with Discord bots...",
+    "trying to fix another bug...",
+    "writing some code...",
+    "improving my programming skills..."
+];
+
+let terminalIndex = 0;
+
+function changeTerminal() {
+    const el = document.getElementById("typing");
+    el.textContent = terminalMessages[terminalIndex];
+    terminalIndex = (terminalIndex + 1) % terminalMessages.length;
+}
+
+changeTerminal();
+setInterval(changeTerminal, 3500);
+
+// STARFIELD
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth *
+        Math.min(window.devicePixelRatio || 1, 2);
+    canvas.height = window.innerHeight *
+        Math.min(window.devicePixelRatio || 1, 2);
+
+    ctx.setTransform(
+        Math.min(window.devicePixelRatio || 1, 2),
+        0, 0,
+        Math.min(window.devicePixelRatio || 1, 2),
+        0, 0
+    );
+
+    stars = [];
+
+    for (let i = 0; i < 130; i++) {
+        stars.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            size: Math.random() * 1.6 + .3,
+            opacity: Math.random(),
+            speed: Math.random() * .012 + .003,
+            phase: Math.random() * Math.PI * 2
+        });
+    }
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function drawStars() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    stars.forEach(star => {
+        star.phase += star.speed;
+        const opacity =
+            .2 + (Math.sin(star.phase) + 1) * .35;
+
+        ctx.fillStyle = `rgba(255,255,255,${opacity})`;
+
+        ctx.fillRect(
+            star.x,
+            star.y,
+            star.size,
+            star.size
+        );
+
+        // Occasional little cross-shaped stars
+        if (star.size > 1.5) {
+            ctx.fillRect(
+                star.x - 2,
+                star.y + .5,
+                star.size + 4,
+                .5
+            );
+            ctx.fillRect(
+                star.x + .5,
+                star.y - 2,
+                .5,
+                star.size + 4
+            );
+        }
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+</script>
+
+</body>
+</html>
